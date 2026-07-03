@@ -96,10 +96,12 @@
 }
 
 .scene-hint {
-  margin: 0 10px 4px;
+  max-width: 52ch;
+  margin: 0 auto 4px;
   font-size: 0.76rem;
   color: #6b7796;
   text-align: center;
+  text-wrap: balance;
 }
 
 /* ---------- scroll hint: chevron marquee ---------- */
@@ -150,6 +152,31 @@
 .scene-viewport.dragging {
   cursor: grabbing;
   scroll-behavior: auto;
+}
+
+/* mobile: keep the toolbar compact and size the viewport so the pan hint
+   above it stays on-screen without pushing the fold too far down */
+@media (max-width: 1023.98px) {
+  .scene-toolbar .btn {
+    padding: 7px 12px;
+    font-size: 0.78rem;
+  }
+
+  .scene-viewport {
+    height: clamp(280px, 56vw, 420px);
+  }
+}
+
+/* desktop: more vertical room and a wider stage, controls spread across
+   the full width of the toolbar with room for their labels */
+@media (min-width: 1024px) {
+  .scene-toolbar {
+    justify-content: space-between;
+  }
+
+  .scene-viewport {
+    height: clamp(520px, 34vw, 660px);
+  }
 }
 
 .scene-track {

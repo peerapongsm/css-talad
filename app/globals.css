@@ -10,7 +10,9 @@ body {
 
 body {
   font-family: "Noto Sans Thai", "Sarabun", system-ui, -apple-system, sans-serif;
-  background: #0b1120;
+  background-color: #070a13;
+  background-image: radial-gradient(circle at 50% -10%, rgba(58, 74, 120, 0.28) 0%, rgba(7, 10, 19, 0) 55%),
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.014) 0px, rgba(255, 255, 255, 0.014) 1px, transparent 1px, transparent 4px);
   color: #e6ebf5;
   line-height: 1.6;
 }
@@ -27,6 +29,12 @@ main {
   display: flex;
   flex-direction: column;
   gap: 18px;
+}
+
+@media (min-width: 1024px) {
+  main {
+    max-width: 1180px;
+  }
 }
 
 header.app-header {
@@ -58,9 +66,11 @@ header.app-header h1::after {
 }
 
 header.app-header p {
-  margin: 0;
+  margin: 0 auto;
+  max-width: 46ch;
   color: #8b97b3;
   font-size: 0.85rem;
+  text-wrap: balance;
 }
 
 .nav-buttons {
@@ -129,6 +139,16 @@ header.app-header p {
   color: #8b97b3;
 }
 
+.method-content {
+  max-width: 780px;
+  margin: 0 auto;
+  background: linear-gradient(180deg, #141d34 0%, #101828 100%);
+  border: 1px solid #253254;
+  border-radius: 16px;
+  padding: 24px 22px;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
 .method-content h2 {
   font-family: var(--font-display), "Noto Sans Thai", sans-serif;
   font-size: 1.1rem;
@@ -138,6 +158,12 @@ header.app-header p {
 
 .method-content ul {
   padding-left: 20px;
+}
+
+.method-content p,
+.method-content li {
+  max-width: 66ch;
+  text-wrap: pretty;
 }
 
 footer.app-footer {
