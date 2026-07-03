@@ -10,6 +10,10 @@ const BAG_COLORS = ["#3f7a3a", "#c0392b", "#d99a1e"];
 export default function CurryShop({ left }: StallProps) {
   return (
     <div className="stall" style={{ left }}>
+      <div className="stall-canopy canopy-curry">
+        <div className="canopy-cloth" />
+      </div>
+
       <SceneEl id="curry-counter" className="stall-table curry-counter">
         <div className="table-top" />
         <div className="table-front" />
@@ -38,8 +42,9 @@ export default function CurryShop({ left }: StallProps) {
       <SceneEl
         id="curry-pot"
         className="curry-pot"
-        style={{ position: "absolute", left: 150, top: 148 }}
+        style={{ position: "absolute", left: 150, top: 142 }}
       >
+        <span className="contact-shadow" />
         <div className="pot-lid" />
         <div className="pot-knob" />
         <div className="pot-handle left" />
@@ -50,7 +55,7 @@ export default function CurryShop({ left }: StallProps) {
       <SceneEl
         id="curry-steam"
         className="curry-steam"
-        style={{ position: "absolute", left: 165, top: 78 }}
+        style={{ position: "absolute", left: 165, top: 72 }}
       >
         <span className="wisp animated" style={{ position: "absolute", left: 6, animationDelay: "0s" }} />
         <span className="wisp animated" style={{ position: "absolute", left: 24, animationDelay: "1.1s" }} />

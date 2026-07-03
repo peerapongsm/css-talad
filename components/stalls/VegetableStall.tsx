@@ -8,6 +8,22 @@ interface StallProps {
 export default function VegetableStall({ left }: StallProps) {
   return (
     <div className="stall" style={{ left }}>
+      <div className="stall-canopy canopy-veg">
+        <div className="canopy-cloth" />
+      </div>
+
+      <SceneEl
+        id="veg-garlic-braid"
+        className="veg-garlic-braid"
+        style={{ position: "absolute", left: 96, top: 8 }}
+      >
+        <span className="braid-cord" />
+        <span className="garlic-bulb" style={{ top: 14 }} />
+        <span className="garlic-bulb" style={{ top: 36 }} />
+        <span className="garlic-bulb" style={{ top: 58 }} />
+        <span className="garlic-bulb" style={{ top: 80 }} />
+      </SceneEl>
+
       <SceneEl id="veg-table" className="stall-table">
         <div className="table-top" />
         <div className="table-front" />
@@ -18,8 +34,9 @@ export default function VegetableStall({ left }: StallProps) {
       <SceneEl
         id="veg-cabbage"
         className="veg-cabbage-pile"
-        style={{ position: "absolute", left: 16, top: 158, width: 110, height: 70 }}
+        style={{ position: "absolute", left: 16, top: 134, width: 110, height: 70 }}
       >
+        <span className="contact-shadow" />
         <span className="veg-cabbage" style={{ position: "absolute", left: 0, top: 14 }} />
         <span
           className="veg-cabbage"
@@ -34,8 +51,9 @@ export default function VegetableStall({ left }: StallProps) {
       <SceneEl
         id="veg-chili"
         className="veg-chili-cluster"
-        style={{ position: "absolute", left: 148, top: 172 }}
+        style={{ position: "absolute", left: 148, top: 158 }}
       >
+        <span className="contact-shadow" />
         <span
           className="veg-chili"
           style={{ ["--rot" as string]: "-8deg", position: "absolute", left: 0, top: 6, transform: "rotate(-8deg)" }}
@@ -53,8 +71,9 @@ export default function VegetableStall({ left }: StallProps) {
       <SceneEl
         id="veg-morning-glory"
         className="veg-morning-glory"
-        style={{ position: "absolute", left: 232, top: 148 }}
+        style={{ position: "absolute", left: 232, top: 140 }}
       >
+        <span className="contact-shadow" />
         <span className="glory-stalk" style={{ position: "absolute", left: 10, transform: "rotate(-6deg)" }} />
         <span className="glory-stalk" style={{ position: "absolute", left: 24, transform: "rotate(4deg)" }} />
         <span className="glory-stalk" style={{ position: "absolute", left: 38, transform: "rotate(-2deg)" }} />
@@ -65,8 +84,9 @@ export default function VegetableStall({ left }: StallProps) {
       <SceneEl
         id="veg-basket"
         className="veg-basket"
-        style={{ position: "absolute", left: 280, top: 178 }}
+        style={{ position: "absolute", left: 280, top: 150 }}
       >
+        <span className="contact-shadow" />
         <div className="basket-body" />
         <div className="basket-rim" />
       </SceneEl>

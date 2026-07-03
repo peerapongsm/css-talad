@@ -25,11 +25,15 @@ function Garland({ x }: { x: number }) {
 export default function FlowerStall({ left }: StallProps) {
   return (
     <div className="stall" style={{ left }}>
+      <div className="stall-canopy canopy-flower">
+        <div className="canopy-cloth" />
+      </div>
+
       <div
         className="stall-table"
-        style={{ position: "absolute", bottom: 0, left: 6, right: 6, height: 60 }}
+        style={{ position: "absolute", bottom: 0, left: 6, right: 6, height: 84 }}
       >
-        <div className="table-front" style={{ top: 0, height: 60 }} />
+        <div className="table-front" style={{ top: 0, height: 84 }} />
       </div>
 
       <div className="stall-label-plate">แผงดอกไม้</div>
@@ -53,8 +57,9 @@ export default function FlowerStall({ left }: StallProps) {
       <SceneEl
         id="flower-jasmine-bowl"
         className="flower-jasmine-bowl"
-        style={{ position: "absolute", left: 274, top: 200 }}
+        style={{ position: "absolute", left: 274, top: 174 }}
       >
+        <span className="contact-shadow" />
         <div className="bowl-flowers" />
         <div className="bowl-body" />
       </SceneEl>

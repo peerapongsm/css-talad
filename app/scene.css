@@ -141,7 +141,7 @@
   top: 0;
   left: 0;
   width: 100%;
-  height: 92px;
+  height: 124px;
   background: repeating-linear-gradient(
     100deg,
     var(--canvas-a) 0px,
@@ -163,7 +163,7 @@
 
 .bulb-wire {
   position: absolute;
-  top: 96px;
+  top: 128px;
   left: 2%;
   width: 96%;
   height: 22px;
@@ -174,7 +174,7 @@
 
 .bulb {
   position: absolute;
-  top: 96px;
+  top: 128px;
   width: 30px;
   height: 42px;
   transform: translateX(-50%);
@@ -296,7 +296,7 @@
   bottom: 0;
   left: 6px;
   right: 6px;
-  height: 76px;
+  height: 100px;
 }
 
 .stall-table .table-top {
@@ -314,7 +314,7 @@
   top: 16px;
   left: 2%;
   width: 96%;
-  height: 60px;
+  height: 84px;
   background: repeating-linear-gradient(
     90deg,
     var(--wood) 0px,
@@ -325,6 +325,58 @@
   border-radius: 0 0 6px 6px;
   box-shadow: 0 8px 14px rgba(0, 0, 0, 0.35);
 }
+
+/* small blurred ellipse dropped under produce clusters so they read as
+   resting ON the table surface instead of floating above it */
+.contact-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: -8px;
+  width: 84%;
+  height: 14px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0) 72%);
+  pointer-events: none;
+}
+
+/* scalloped cloth valance hung across the top of every stall — fills the
+   headspace between the tarp roof and the produce so the market reads dense
+   instead of vacant. Purely decorative (like .roof-seam / .cloud), so it
+   isn't wrapped in a SceneEl or registered in sceneData. */
+.stall-canopy {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 34px;
+  pointer-events: none;
+}
+
+.stall-canopy .canopy-cloth {
+  position: absolute;
+  inset: 0 0 8px 0;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--canopy-a) 0px,
+    var(--canopy-a) 22px,
+    var(--canopy-b) 22px,
+    var(--canopy-b) 44px
+  );
+  clip-path: polygon(
+    0 0, 100% 0, 100% 62%,
+    91.7% 100%, 83.3% 62%, 75% 100%, 66.7% 62%, 58.3% 100%,
+    50% 62%, 41.7% 100%, 33.3% 62%, 25% 100%, 16.7% 62%, 8.3% 100%, 0 62%
+  );
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.stall-canopy.canopy-veg { --canopy-a: #2e7a5c; --canopy-b: #eef0e2; }
+.stall-canopy.canopy-fruit { --canopy-a: #e0932f; --canopy-b: #fff3d6; }
+.stall-canopy.canopy-pork { --canopy-a: #c0392b; --canopy-b: #fff3d6; }
+.stall-canopy.canopy-fish { --canopy-a: #3a6a8a; --canopy-b: #dff0f7; }
+.stall-canopy.canopy-flower { --canopy-a: #c05a8a; --canopy-b: #fff0f6; }
+.stall-canopy.canopy-curry { --canopy-a: #b9832f; --canopy-b: #fff3d6; }
 
 .stall-label-plate {
   position: absolute;
@@ -528,6 +580,37 @@
   background: var(--wood-dark);
 }
 
+.veg-garlic-braid {
+  width: 32px;
+  height: 120px;
+}
+
+.veg-garlic-braid .braid-cord {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 3px;
+  height: 16px;
+  background: #6b5636;
+  transform: translateX(-50%);
+}
+
+.veg-garlic-braid .garlic-bulb {
+  position: absolute;
+  left: 50%;
+  width: 28px;
+  height: 26px;
+  border-radius: 50% 50% 45% 45%;
+  transform: translateX(-50%);
+  background: radial-gradient(circle at 35% 30%, #fbf6e6, #e7dcb8 65%, #c9b787 100%);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.25);
+}
+
+.scene-el:hover .veg-garlic-braid .garlic-bulb,
+.scene-el:focus-visible .veg-garlic-braid .garlic-bulb {
+  animation: garland-sway 0.9s ease;
+}
+
 .scene-el:hover .veg-chili,
 .scene-el:focus-visible .veg-chili {
   animation: veg-wiggle 0.5s ease;
@@ -606,6 +689,21 @@
   transform: translateX(-50%);
   border-radius: 50%;
   background: #4a3a1c;
+}
+
+.hanging-banana-bunch {
+  width: 110px;
+  height: 80px;
+}
+
+.hanging-banana-bunch .hang-cord {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 2px;
+  height: 14px;
+  background: #33291c;
+  transform: translateX(-50%);
 }
 
 .fruit-table.stall-table .table-front {
@@ -757,6 +855,36 @@
   70% { transform: rotate(-8deg); }
 }
 
+/* decorative hanging sausage links flanking the pork lamp — fills the
+   canopy headspace with extra product mass, like .stall-canopy */
+.hanging-sausages {
+  position: absolute;
+  width: 20px;
+  height: 92px;
+  pointer-events: none;
+}
+
+.hanging-sausages .sausage-cord {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 2px;
+  height: 10px;
+  background: #33291c;
+  transform: translateX(-50%);
+}
+
+.hanging-sausages .sausage-link {
+  position: absolute;
+  left: 50%;
+  width: 18px;
+  height: 22px;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, #c76b4a 0%, #8a3d24 100%);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.3);
+}
+
 /* =========================================================================
    11. แผงปลา (fish stall)
    ========================================================================= */
@@ -847,6 +975,44 @@
 @keyframes fish-flop {
   0%, 100% { transform: rotate(0deg); }
   50% { transform: rotate(-6deg); }
+}
+
+.fish-price-sign {
+  width: 56px;
+  height: 52px;
+}
+
+.fish-price-sign .sign-cord {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 2px;
+  height: 14px;
+  background: #33291c;
+  transform: translateX(-50%);
+}
+
+.fish-price-sign .sign-board {
+  position: absolute;
+  top: 12px;
+  width: 100%;
+  height: 34px;
+  background: linear-gradient(180deg, #f0d9a8 0%, #cfa85e 100%);
+  border: 2px solid #7c5228;
+  border-radius: 4px;
+  transform: rotate(-4deg);
+  transform-origin: top center;
+  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.3);
+  font-size: 0.58rem;
+  line-height: 1.15;
+  color: #4a2e17;
+  text-align: center;
+  padding-top: 4px;
+}
+
+.scene-el:hover .fish-price-sign .sign-board,
+.scene-el:focus-visible .fish-price-sign .sign-board {
+  animation: bag-swing 0.8s ease;
 }
 
 /* =========================================================================
@@ -1190,6 +1356,10 @@
   .scene-el:focus-visible .curry-steam .wisp,
   .scene-el:hover .curry-bags .bag,
   .scene-el:focus-visible .curry-bags .bag,
+  .scene-el:hover .veg-garlic-braid .garlic-bulb,
+  .scene-el:focus-visible .veg-garlic-braid .garlic-bulb,
+  .scene-el:hover .fish-price-sign .sign-board,
+  .scene-el:focus-visible .fish-price-sign .sign-board,
   .scene-el:hover .cat-tail,
   .scene-el:focus-visible .cat-tail,
   .scene-el.el-scale:hover,

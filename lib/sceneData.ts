@@ -130,6 +130,16 @@ export const sceneElements: SceneElementInfo[] = [
   box-shadow: inset 0 4px 6px rgba(0,0,0,.3);
 }`,
   },
+  {
+    id: "veg-garlic-braid",
+    label: "กระเทียมแขวน",
+    group: "vegetable",
+    snippet: `.veg-garlic-braid .garlic-bulb {
+  border-radius: 50% 50% 45% 45%;
+  background: radial-gradient(circle at 35% 30%, #fbf6e6, #e7dcb8 65%, #c9b787 100%);
+}
+.scene-el:hover .veg-garlic-braid .garlic-bulb { animation: garland-sway .9s ease; }`,
+  },
 
   // ---- fruit stall ----
   {
@@ -184,6 +194,18 @@ export const sceneElements: SceneElementInfo[] = [
     var(--wood-light) 0px, var(--wood-light) 8px,
     var(--wood-dark) 8px, var(--wood-dark) 10px);
   border: 3px solid var(--wood-dark);
+}`,
+  },
+  {
+    id: "fruit-hanging-bananas",
+    label: "กล้วยแขวนขาย",
+    group: "fruit",
+    snippet: `.hanging-banana-bunch .fruit-banana {
+  transform: scale(0.6) rotate(var(--rot, 0deg));
+  transform-origin: top center;
+}
+.hanging-banana-bunch .hang-cord {
+  background: #33291c;
 }`,
   },
 
@@ -267,6 +289,17 @@ export const sceneElements: SceneElementInfo[] = [
   background: repeating-linear-gradient(90deg,
     #7c8a94 0px, #7c8a94 30px, #5c6a74 30px, #5c6a74 32px);
 }`,
+  },
+  {
+    id: "fish-price-sign",
+    label: "ป้ายราคาปลา",
+    group: "fish",
+    snippet: `.fish-price-sign .sign-board {
+  background: linear-gradient(180deg, #f0d9a8 0%, #cfa85e 100%);
+  border: 2px solid #7c5228;
+  transform: rotate(-4deg);
+}
+.scene-el:hover .fish-price-sign .sign-board { animation: bag-swing .8s ease; }`,
   },
 
   // ---- flower stall ----
