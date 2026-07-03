@@ -29,6 +29,8 @@ const STARS = Array.from({ length: 26 }, (_, i) => ({
   top: (i * 53) % 90,
 }));
 
+const MARQUEE_CHEVRONS = Array.from({ length: 24 }, () => "›").join("  ");
+
 export default function MarketScene() {
   const [timeMode, setTimeMode] = useState<TimeMode>("day");
   const [codeMode, setCodeMode] = useState(false);
@@ -69,6 +71,14 @@ export default function MarketScene() {
             ? "โหมดดูโค้ด: คลิกชิ้นส่วนที่มีกรอบประ เพื่อดู CSS จริงของมัน"
             : "ลาก/เลื่อนดูฉากทั้งหมด — hover หรือแตะของแต่ละชิ้นเพื่อดูชื่อและแอนิเมชันสั้นๆ"}
         </p>
+        {!codeMode && (
+          <div className="scroll-marquee" aria-hidden="true">
+            <div className="marquee-track">
+              <span className="marquee-set">{MARQUEE_CHEVRONS}</span>
+              <span className="marquee-set">{MARQUEE_CHEVRONS}</span>
+            </div>
+          </div>
+        )}
 
         <div
           className={`scene-viewport${dragging ? " dragging" : ""}`}

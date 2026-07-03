@@ -31,12 +31,30 @@ main {
 
 header.app-header {
   text-align: center;
-  padding-top: 12px;
+  padding: 12px 16px 0;
 }
 
 header.app-header h1 {
-  font-size: 1.35rem;
+  font-family: var(--font-display), "Noto Sans Thai", sans-serif;
+  font-weight: 700;
+  font-size: 1.9rem;
+  letter-spacing: 0.5px;
   margin: 0 0 4px;
+  background: linear-gradient(180deg, #ffe9b8 0%, #e8b84b 55%, #b9791f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.3);
+}
+
+header.app-header h1::after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 4px;
+  margin: 10px auto 0;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #7c5228, #c69361, #7c5228);
 }
 
 header.app-header p {
@@ -64,12 +82,23 @@ header.app-header p {
   color: #dfe6f5;
   font-size: 0.9rem;
   font-weight: 600;
+  text-decoration: none;
 }
 
 .btn.btn-outline {
   background: transparent;
   border: 1.5px solid #33456b;
   color: #b9c6e6;
+}
+
+.nav-buttons .btn.btn-outline {
+  border-color: #7c5228;
+  color: #e8b84b;
+}
+
+.nav-buttons .btn.btn-outline:hover,
+.nav-buttons .btn.btn-outline:focus-visible {
+  background: rgba(124, 82, 40, 0.2);
 }
 
 .stat-grid {
@@ -89,9 +118,10 @@ header.app-header p {
 
 .stat-tile .stat-number {
   display: block;
+  font-family: var(--font-display), "Noto Sans Thai", sans-serif;
   font-size: 1.5rem;
   font-weight: 700;
-  color: #dfe6f5;
+  color: #f0d9a8;
 }
 
 .stat-tile .stat-label {
@@ -100,8 +130,10 @@ header.app-header p {
 }
 
 .method-content h2 {
-  font-size: 1.05rem;
+  font-family: var(--font-display), "Noto Sans Thai", sans-serif;
+  font-size: 1.1rem;
   margin-top: 28px;
+  color: #f0d9a8;
 }
 
 .method-content ul {

@@ -1,6 +1,14 @@
 import type { Metadata } from "next";
+import { Mitr } from "next/font/google";
 import "./globals.css";
 import "./scene.css";
+
+const mitr = Mitr({
+  subsets: ["thai", "latin"],
+  weight: ["600", "700"],
+  variable: "--font-display",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "CSS ตลาดสด",
@@ -9,7 +17,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="th">
+    <html lang="th" className={mitr.variable}>
       <head>
         <script
           defer
